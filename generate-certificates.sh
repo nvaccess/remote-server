@@ -44,7 +44,7 @@ trap cleanup EXIT
 
 openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 7 \
 	-keyout "$tmpdir/privkey" -out "$tmpdir/cert" \
-	-subj "/CN=$host" -addext "subjectAltName=$san" \
+	-subj "/CN=Development TLS certificate" -addext "subjectAltName=$san" \
 	-addext "basicConstraints=critical,CA:FALSE" \
 	-addext "keyUsage=critical,digitalSignature,keyEncipherment" \
 	-addext "extendedKeyUsage=serverAuth"
