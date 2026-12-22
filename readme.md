@@ -4,13 +4,11 @@ This is a simple server used to relay connections for [NVDA Remote](https://nvda
 
 ## Basic Usage
 
-This is currently only tested on Linux.
+This only works on Linux and WSL.
 
-1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
-2. Obtain your TLS certificates.
-    - By default, the server looks for the certificate at `./cert`, the private key at `./privkey`, and the chain of trust at `./chain`.
-    - TBD - update documentation on this/remove this feature in favour of using the web server to handle TLS
-3. run the server with `uv run server.py`.
+1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Obtain your TLS certificate, private key, and chain of trust and save them as `./cert`, `./privkey`, and `./chain`, respectively. Alternatively, specify their paths with `--certificate`, `--privkey`, and `--chain`.
+3. Run the server with `uv run server.py`.
 
 ## Development
 
@@ -23,7 +21,29 @@ uvx pre-commit install
 
 ## Docker
 
-To run in Docker, use `docker compose`:
+For development, generate a self-signed certificate in WSL using OpenSSL:
+
+```sh
+sh generate-certificates.sh localhost
+```
+
+Replace `localhost` with the hostname or IP address clients will use.
+The script creates `cert`, `privkey`,
+and `chain` in `.dev-certs` and refuses to overwrite existing files.
+The certificate is valid for one week; clients must explicitly trust it.
+
+The private key is readable by its Unix group so the non-root container can access it.
+Use a WSL filesystem
+that enforces Unix permissions, and ensure the key's group contains only trusted users
+The development files are mounted read-only and excluded from the Docker build and Git.
+
+For development, explicitly include the development Compose file and provide the private key's group ID:
+
+```sh
+TLS_GID="$(stat -c '%g' .dev-certs/privkey)" docker compose -f compose.yml -f compose.dev.yml up --build
+```
+
+The default deployment remains unchanged:
 
 ```sh
 docker compose up

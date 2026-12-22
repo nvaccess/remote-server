@@ -1,0 +1,8 @@
+services:
+  remote_server:
+    group_add:
+      - "${TLS_GID:?Set TLS_GID to the group ID of .dev-certs/privkey}"
+    volumes:
+      - ./.dev-certs/cert:/app/cert:ro
+      - ./.dev-certs/privkey:/app/privkey:ro
+      - ./.dev-certs/chain:/app/chain:ro

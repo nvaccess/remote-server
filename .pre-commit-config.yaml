@@ -1,4 +1,4 @@
-# Copyright 2025 NV Access Limited
+# Copyright 2025-2026 NV Access Limited
 #
 # This file is part of NVDA Remote  Access Relay Server.
 #
@@ -27,7 +27,7 @@ ci:
   submodules: true
 
 default_language_version:
-  python: python3.13
+  python: python3.15
 
 repos:
 - repo: meta
