@@ -1,4 +1,4 @@
-# Copyright 2025 NV Access Limited
+# Copyright 2025-2026 NV Access Limited
 #
 # This file is part of the NVDA Remote Access Relay Server.
 #
@@ -13,10 +13,10 @@
 # You should have received a copy of the GNU Affero General Public License along with NVDA Remote Access Relay
 # Server. If not, see <https://www.gnu.org/licenses/>.
 
-from collections.abc import Iterable
-from itertools import islice
 import json
 import random
+from collections.abc import Iterable
+from itertools import islice
 from typing import Any, Final, NamedTuple, cast
 from unittest import mock
 

@@ -28,6 +28,12 @@ ENV PYTHONUNBUFFERED=1
 # Copy from the cache instead of linking since it's a mounted volume
 ENV UV_LINK_MODE=copy
 
+# Create imagetag.txt with build info
+ARG GITHUB_BRANCH
+ARG GITHUB_SHA
+ENV GITHUB_BRANCH=${GITHUB_BRANCH}
+ENV GITHUB_SHA=${GITHUB_SHA}
+
 WORKDIR /app
 
 RUN echo "${GITHUB_BRANCH}-${GITHUB_SHA}" > /app/imagetag.txt
@@ -40,8 +46,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --locked --no-install-project --no-dev
 
-# Copy over the server
-COPY . /app
+# Copy the application files
+COPY server.py pyproject.toml uv.lock /app/
 
 # Make sure everything is synched
 RUN --mount=type=cache,target=/root/.cache/uv \ 
