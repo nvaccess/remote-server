@@ -1,4 +1,4 @@
-# Copyright 2025 NV Access Limited
+# Copyright 2025-2026 NV Access Limited
 # 
 # This file is part of the NVDA Remote Access Relay Server.
 # 
@@ -19,3 +19,9 @@ _trial_temp/
 __pycache__/
 .coverage
 *.py,cover
+# Local TLS certificates and keys
+/cert
+/privkey
+/chain
+/.tls.*/
+/.dev-certs/
