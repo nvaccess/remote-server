@@ -1,4 +1,4 @@
-# Copyright 2020-2025 NV Access Limited, Christopher Toth
+# Copyright 2020-2026 NV Access Limited, Christopher Toth
 # 
 # This file is part of the NVDA Remote Access Relay Server.
 # 
@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License along with NVDA Remote Access Relay
 # Server. If not, see <https://www.gnu.org/licenses/>.
 
-FROM ghcr.io/astral-sh/uv:0.8.2-python3.13-alpine
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.15-alpine
 
 # We need to set this here even though it is default,
 # because if watch is enabled, this part of the Dockerfile may be re-run as remoteUser
@@ -29,6 +29,10 @@ ENV PYTHONUNBUFFERED=1
 ENV UV_LINK_MODE=copy
 
 WORKDIR /app
+
+RUN echo "${GITHUB_BRANCH}-${GITHUB_SHA}" > /app/imagetag.txt
+
+RUN apk add --no-cache build-base libffi-dev pkgconf
 
 # Install dependencies
 RUN --mount=type=cache,target=/root/.cache/uv \
