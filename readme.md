@@ -6,7 +6,9 @@ This is a simple server used to relay connections for [NVDA Remote](https://nvda
 
 This only works on Linux and WSL.
 
-[Install uv](https://docs.astral.sh/uv/getting-started/installation/).
+1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Obtain your TLS certificate, private key, and chain of trust and save them as `./cert`, `./privkey`, and `./chain`, respectively. Alternatively, specify their paths with `--certificate`, `--privkey`, and `--chain`.
+3. Run the server with `uv run server.py`.
 
 ## Development
 
