@@ -153,7 +153,7 @@ class Handler(LineReceiver):
 		self.bytesSent = 0
 		self.bytesReceived = 0
 		self.user = User(protocol=self)
-		self.cleanupTimer = reactor.callLater(INITIAL_TIMEOUT, self.cleanup)
+		self.cleanupTimer = reactor.callLater(INITIAL_TIMEOUT, self.cleanup)  # pyright: ignore [reportArgumentType]
 		self.user.sendMotd()
 
 	def connectionLost(self, reason: Failure = connectionDone) -> None:
@@ -280,7 +280,7 @@ class User:
 			key = "".join([random.choice(string.digits) for _ in range(7)])
 		self.serverState.generatedKeys.add(key)
 		self.serverState.generatedIps[ip] = time.time()
-		reactor.callLater(GENERATED_KEY_EXPIRATION_TIME, lambda: self.serverState.generatedKeys.remove(key))
+		reactor.callLater(GENERATED_KEY_EXPIRATION_TIME, lambda: self.serverState.generatedKeys.remove(key))  # pyright: ignore [reportArgumentType]
 		if key:  # pragma: no cover - I can't work out why this branch is here. When would this be False?
 			self.send(type="generate_key", key=key)
 		return key
@@ -420,7 +420,7 @@ def main() -> Deferred[None]:  # pragma: no cover
 	factory.protocol = Handler
 	# Start running the server.
 	if config["no-ssl"]:
-		reactor.listenTCP(int(config["port"]), wrappedFactory, interface=config["network-interface"])
+		reactor.listenTCP(int(config["port"]), wrappedFactory, interface=config["network-interface"])  # pyright: ignore [reportArgumentType]
 	else:
 		reactor.listenSSL(int(config["port"]), factory, sslContext, interface=config["network-interface"])
 	reactor.run()

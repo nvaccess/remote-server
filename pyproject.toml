@@ -20,9 +20,10 @@ description = "NVDA Remote Access remote relay server."
 readme = "README.md"
 requires-python = "~=3.15.0"
 dependencies = [
-    "pyopenssl~=26.0",
-    "service-identity~=24.2",
-    "twisted~=24.11",
+    "cryptography~=51.0",
+    "pyopenssl~=26.5",
+    "service-identity~=26.1",
+    "twisted~=26.10",
 ]
 
 [dependency-groups]

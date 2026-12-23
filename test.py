@@ -1,4 +1,4 @@
-# Copyright 2025 NV Access Limited
+# Copyright 2025-2026 NV Access Limited
 #
 # This file is part of the NVDA Remote Access Relay Server.
 #
@@ -13,10 +13,10 @@
 # You should have received a copy of the GNU Affero General Public License along with NVDA Remote Access Relay
 # Server. If not, see <https://www.gnu.org/licenses/>.
 
-from collections.abc import Iterable
-from itertools import islice
 import json
 import random
+from collections.abc import Iterable
+from itertools import islice
 from typing import Any, Final, NamedTuple, cast
 from unittest import mock
 
@@ -275,7 +275,7 @@ class BaseServerTestCase(unittest.TestCase):
 		# as pyright doesn't understand Zope interfaces.
 		protocol = self.factory.buildProtocol(("127.0.0.1", 0))  # pyright: ignore [reportArgumentType]
 		transport = StringTransport()
-		protocol.makeConnection(transport)
+		protocol.makeConnection(transport)  # pyright: ignore [reportArgumentType]
 		assert protocol is not None  # Needed to shut pyright up
 		return Client(protocol=cast(Handler, protocol), transport=transport)
 
