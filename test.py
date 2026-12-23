@@ -275,7 +275,7 @@ class BaseServerTestCase(unittest.TestCase):
 		# as pyright doesn't understand Zope interfaces.
 		protocol = self.factory.buildProtocol(("127.0.0.1", 0))  # pyright: ignore [reportArgumentType]
 		transport = StringTransport()
-		protocol.makeConnection(transport)
+		protocol.makeConnection(transport)  # pyright: ignore [reportArgumentType]
 		assert protocol is not None  # Needed to shut pyright up
 		return Client(protocol=cast(Handler, protocol), transport=transport)
 
